@@ -1,0 +1,24 @@
+# Checks every push: lint and a production build (which also type-checks).
+# ALLOW_TODOS=1: CI checks the code; the content gate for unfilled TODO(...) placeholders
+# (scripts/check-content.mjs) stays active for real builds.
+name: ci
+on:
+  push:
+  pull_request:
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+        env:
+          ALLOW_TODOS: "1"
