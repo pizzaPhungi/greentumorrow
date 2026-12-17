@@ -1,9 +1,10 @@
-# Checks every push: lint and a production build (which also type-checks).
+# Checks every pull request and every push to main: lint and a production build (which also type-checks).
 # ALLOW_TODOS=1: CI checks the code; the content gate for unfilled TODO(...) placeholders
 # (scripts/check-content.mjs) stays active for real builds.
 name: ci
 on:
   push:
+    branches: [main]
   pull_request:
 concurrency:
   group: ci-${{ github.ref }}
