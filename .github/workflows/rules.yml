@@ -1,8 +1,9 @@
 # Reports every change to agent rules (the files that tell agents how to work) as an issue assigned to the
-# repository owner, so Duc gets a push notification in the GitHub app. Report only, nothing is blocked
-# (decision 2026-12-23, vault Vorhaben "Freigabe für jede Änderung an Agent-Regeln einführen").
-#   approve: close the issue.   reject: comment "zurück"; the rule-file changes of that push are reverted
-#   on main (only those files, other changes stay) and the issue is closed as not planned.
+# repository owner, so Duc gets a push notification in the GitHub app. Report only, nothing is blocked: agents
+# keep working, Duc reviews afterwards (vault Vorhaben "Freigabe für jede Änderung an Agent-Regeln einführen").
+#   approve: close the issue.   feedback: comment; agent-supervisor on duc-server turns it into an agent task
+#   (server/scripts/rule-feedback.py) that works it in, fixes what depends on it and pushes a new change.
+#   A push whose commits carry "Regel-Feedback: <repo>#<n>" reports as a follow-up and closes issue <n> here.
 # Rule files: the defaults below plus the repo's own patterns in .github/rule-paths (one git glob per line).
 # The same file lives in every repo of Duc's; the source is infra/.github/workflows/rules.yml, copy changes.
 # Limits: pushes made with GITHUB_TOKEN start no workflow, so the vault-check's own repairs are not reported;
@@ -12,13 +13,10 @@ name: rules
 on:
   push:
     branches: [main]
-  issue_comment:
-    types: [created]
 
 permissions:
-  contents: write
+  contents: read
   issues: write
-  actions: write
 
 concurrency:
   group: rules
@@ -38,7 +36,6 @@ env:
 
 jobs:
   report:
-    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -65,7 +62,18 @@ jobs:
           mapfile -t specs < <({ printf '%s\n' "$DEFAULT_PATHS"; cat .github/rule-paths 2>/dev/null || true; } \
             | sed 's/#.*//; s/[[:space:]]*$//' | grep -v '^$' | sed 's/^/:(glob)/')
           files=$(git diff --name-only "$BEFORE" "$AFTER" -- "${specs[@]}")
-          if [ -z "$files" ]; then echo "no rule files changed"; exit 0; fi
+          # Commits that rework Duc's feedback on an issue of this repo carry "Regel-Feedback: <repo>#<n>".
+          name=${REPO#*/}
+          follows=$(git log --format=%B "$([ "$BEFORE" = "$empty" ] && echo "$AFTER" || echo "$BEFORE..$AFTER")" \
+            | sed -n "s/^Regel-Feedback: *$name#\([0-9][0-9]*\).*/\1/p" | sort -un)
+          if [ -z "$files" ]; then
+            echo "no rule files changed"
+            for n in $follows; do   # reworked without touching a rule file: close it all the same
+              gh issue comment "$n" --body "Überarbeitet nach deinem Feedback, ohne Regeldatei: $SERVER/$REPO/commit/$AFTER" \
+                && gh issue close "$n" --reason completed || true
+            done
+            exit 0
+          fi
 
           short=${AFTER:0:7}
           first=$(echo "$files" | head -1); n=$(echo "$files" | wc -l)
@@ -79,7 +87,8 @@ jobs:
             echo "<!-- range: $BEFORE $AFTER -->"
             echo "Geänderte Agent-Regeln in \`$REPO\`, Push bis \`$short\` ([alle Änderungen]($compare))."
             echo
-            echo "**Freigeben:** Issue schließen. **Ablehnen:** mit \`zurück\` kommentieren, dann werden nur diese Regeländerungen auf \`main\` zurückgenommen."
+            echo "**Freigeben:** Issue schließen. **Feedback:** kommentieren, ein Agent arbeitet es ein (auch was davon abhängt) und meldet die Überarbeitung als neues Issue."
+            [ -n "$follows" ] && { echo; echo "**Folge von:** $(echo "$follows" | sed 's/^/#/' | paste -sd ' ')"; }
             echo
             echo "**Dateien**"; echo "$files" | sed 's/^/- `/; s/$/`/'
             echo
@@ -88,55 +97,10 @@ jobs:
             echo '````diff'; echo "$diff"; echo '````'
           } > body.md
           gh label create "$LABEL" --color D93F0B --description "Agent-Regeln geändert, wartet auf Freigabe" --force >/dev/null
-          gh issue create --title "$title" --body-file body.md --label "$LABEL" --assignee "$OWNER"
-
-  revert:
-    if: >-
-      github.event_name == 'issue_comment' && !github.event.issue.pull_request &&
-      github.event.issue.state == 'open' &&
-      github.event.comment.user.login == github.repository_owner &&
-      contains(github.event.issue.labels.*.name, 'regel-freigabe')
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - name: Is it "zurück"?
-        id: ask
-        env:
-          COMMENT: ${{ github.event.comment.body }}
-        run: |
-          word=$(printf '%s' "$COMMENT" | tr -d '[:space:][:punct:]' | tr '[:upper:]' '[:lower:]')
-          case "$word" in zurück|zurueck|revert) echo "go=true" >> "$GITHUB_OUTPUT" ;; *) echo "not a revert comment" ;; esac
-      - uses: actions/checkout@v4
-        if: steps.ask.outputs.go == 'true'
-        with:
-          ref: main
-          fetch-depth: 0
-      - name: Revert the reported rule changes
-        if: steps.ask.outputs.go == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          BODY: ${{ github.event.issue.body }}
-          NUMBER: ${{ github.event.issue.number }}
-        run: |
-          set -euo pipefail
-          git config core.quotePath false
-          read -r before after < <(printf '%s' "$BODY" | sed -n 's/^<!-- range: \([0-9a-f]*\) \([0-9a-f]*\) -->.*/\1 \2/p' | head -1)
-          if [ -z "${after:-}" ]; then gh issue comment "$NUMBER" --body "Zurücknehmen nicht möglich: Bereich im Issue fehlt."; exit 1; fi
-          mapfile -t specs < <({ printf '%s\n' "$DEFAULT_PATHS"; cat .github/rule-paths 2>/dev/null || true; } \
-            | sed 's/#.*//; s/[[:space:]]*$//' | grep -v '^$' | sed 's/^/:(glob)/')
-          git config user.name "Regel-Freigabe"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if ! git diff --binary "$before" "$after" -- "${specs[@]}" | git apply -R --3way --index; then
-            gh issue comment "$NUMBER" --body "Zurücknehmen nicht möglich: Die Dateien wurden seitdem weiter geändert (Konflikt). Bitte von Hand zurücknehmen."
-            exit 1
-          fi
-          git commit -q -m "Revert rule changes reported in #$NUMBER (${after:0:7})"
-          git push -q origin HEAD:main
-          sha=$(git rev-parse --short HEAD)
-          # GITHUB_TOKEN pushes start no workflow: run the repo's dispatchable workflows (CI, deploy, vault-check).
-          for wf in .github/workflows/*.yml; do
-            [ "$(basename "$wf")" = rules.yml ] && continue
-            grep -q 'workflow_dispatch' "$wf" && gh workflow run "$(basename "$wf")" --ref main || true
+          url=$(gh issue create --title "$title" --body-file body.md --label "$LABEL" --assignee "$OWNER")
+          echo "$url"
+          # Follow-ups of Duc's feedback: close the issues they rework (only issues of this repo).
+          for n in $follows; do
+            gh issue comment "$n" --body "Überarbeitet nach deinem Feedback: $url" && gh issue close "$n" --reason completed || true
           done
-          gh issue comment "$NUMBER" --body "Zurückgenommen in \`$sha\`."
-          gh issue close "$NUMBER" --reason "not planned"
+
