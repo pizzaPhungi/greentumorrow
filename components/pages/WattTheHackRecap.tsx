@@ -1,6 +1,5 @@
 import { Photo } from "@/components/Photo";
 import { Reveal } from "@/components/Reveal";
-import { Fill } from "@/components/Todo";
 import { Container, Pill } from "@/components/ui";
 import { getCopy } from "@/content/copy";
 import {
@@ -107,7 +106,7 @@ export function WattTheHackRecap({ locale }: { locale: Locale }) {
                 <Pill tone="live">{t.prize}</Pill>
               </div>
               <h4 className="mt-4 text-2xl font-bold text-amber-deep">
-                <Fill value={ch.winner} label={copy.todo.label} />
+                {ch.winner}
               </h4>
               {ch.members ? (
                 <ul className="mt-3 space-y-1 font-medium text-navy">

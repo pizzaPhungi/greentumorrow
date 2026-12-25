@@ -1,7 +1,6 @@
 import type {
   ChallengeSlug,
   EventSlug,
-  Fillable,
   ProjectSlug,
   Section,
 } from "../shared.ts";
@@ -11,9 +10,6 @@ import type {
  * `content/copy/en.ts` are both typed `Copy`, so TypeScript fails the build if
  * either language is missing a key. That is the completeness check: there is no
  * codegen step and neither language is the source the other is derived from.
- *
- * Keep this importable by plain Node. The build gate loads both dictionaries
- * directly to find unresolved `TODO(...)` markers.
  */
 
 export type ProjectCopy = {
@@ -28,7 +24,7 @@ export type ProjectCopy = {
   specLabels: string[];
   /** One short line for the hero card. Only the essentials. */
   heroLine: string;
-  photoAlt: Fillable;
+  photoAlt: string;
 };
 
 /**
@@ -49,7 +45,7 @@ export type PersonCopy = {
    * because a photo without alt text is an accessibility hole and alt text
    * without a photo is nothing at all.
    */
-  photoAlt?: Fillable;
+  photoAlt?: string;
 };
 
 export type EventCopy = {
@@ -60,7 +56,7 @@ export type EventCopy = {
   presentedBy: string;
   date: string;
   place: string;
-  photoAlt: Fillable;
+  photoAlt: string;
   /** What happened, once the event is over. Shown on the events page. */
   recap?: string;
 };
@@ -101,7 +97,7 @@ export type Copy = {
     lead: string;
     joinCta: string;
     /** Written together with the photo, never after it. */
-    photoAlt: Fillable;
+    photoAlt: string;
   };
 
   /**
@@ -117,7 +113,7 @@ export type Copy = {
   stats: {
     title: string;
     items: {
-      value: Fillable;
+      value: string;
       unit?: string;
       label: string;
       note?: string;
@@ -153,7 +149,7 @@ export type Copy = {
       summary: string;
       /** One ask per audience: companies first, then students. */
       asks: { label: string; text: string; cta: string; subject: string }[];
-      photoAlt: Fillable;
+      photoAlt: string;
     };
     own: {
       badge: string;
@@ -194,14 +190,14 @@ export type Copy = {
         title: string;
         summary: string;
         /** Describes the winning team's photo in `winnerPhotos`. */
-        winnerPhotoAlt: Fillable;
+        winnerPhotoAlt: string;
       }
     >;
     galleryTitle: string;
     /** Before the photographer's name, e.g. "Camera photos by". */
     galleryCredit: string;
     /** One per photo in `wattTheHackGallery`, same order. */
-    galleryAlts: Fillable[];
+    galleryAlts: string[];
   };
 
   team: {
@@ -236,9 +232,5 @@ export type Copy = {
 
   photo: {
     missing: string;
-  };
-
-  todo: {
-    label: string;
   };
 };

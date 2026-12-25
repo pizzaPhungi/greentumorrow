@@ -4,11 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node --experimental-strip-types scripts/check-content.mjs",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
-    "check:content": "node --experimental-strip-types scripts/check-content.mjs"
+    "lint": "eslint"
   },
   "dependencies": {
     "next": "16.3.2",

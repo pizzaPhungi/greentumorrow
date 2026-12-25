@@ -3,10 +3,6 @@ import type { StaticImageData } from "next/image";
 /**
  * Static image imports, kept out of content/shared.ts and content/copy/ on purpose.
  *
- * scripts/check-content.mjs imports the content module with plain Node to run
- * the build gate, and plain Node cannot import a .jpg. It fails with
- * ERR_UNKNOWN_FILE_EXTENSION. So the data stays there and the assets stay here.
- *
  * Static imports (rather than string paths) let next/image derive width and
  * height on its own, which is what keeps photos from shifting the layout as they
  * load. Nobody has to maintain pixel dimensions by hand when a photo is swapped.
@@ -14,10 +10,10 @@ import type { StaticImageData } from "next/image";
  * To add a photo:
  *   1. drop the file in content/photos/
  *   2. import it below and key it by project slug or person name
- *   3. replace the matching photoAlt TODO in content/copy/en.ts and de.ts
+ *   3. set the matching photoAlt in content/copy/en.ts and de.ts
  *
- * Both halves are needed: without the alt text the build gate keeps failing,
- * and without the import the page shows a visible placeholder.
+ * Both halves are needed: without the import the page shows a visible
+ * placeholder, without the alt text screen readers get nothing.
  */
 
 import nazliGhazvanchahi from "./photos/nazli-ghazvanchahi.jpeg";

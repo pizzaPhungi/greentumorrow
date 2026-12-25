@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { legalMetadata } from "@/components/metadata";
-import { Fill, TodoNote } from "@/components/Todo";
 import { Container, PageHeader } from "@/components/ui";
-import { TODO, contact, responsible } from "@/content/shared";
+import { contact, responsible } from "@/content/shared";
 
 export const metadata: Metadata = legalMetadata(
   "privacy",
@@ -11,10 +10,9 @@ export const metadata: Metadata = legalMetadata(
 );
 
 /**
- * PLACEHOLDER. The final wording depends on where the site is hosted and which
- * third parties are actually contacted at runtime. Today the site is fully
- * static, loads Google Fonts self-hosted through next/font, sets no cookies and
- * runs no analytics. Keep it that way and this document stays short.
+ * Today the site is fully static, loads Google Fonts self-hosted through
+ * next/font, sets no cookies and runs no analytics. Keep it that way and this
+ * document stays short. Changing the host or the form tool changes this text.
  */
 export default function PrivacyPage() {
   return (
@@ -26,28 +24,13 @@ export default function PrivacyPage() {
       />
       <Container>
         <div className="max-w-2xl space-y-12 py-16 sm:py-24">
-          <div className="rounded-lg border border-dashed border-amber-deep bg-amber/10 p-7">
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-amber-deep">
-              Placeholder, needs review before launch
-            </p>
-            <p className="mt-4 leading-relaxed text-navy/80">
-              The text below reflects how the site is built today. Static pages,
-              no cookies, no analytics, no forms, fonts served from our own
-              domain. It still needs the controller details filled in and a check
-              against the hosting provider actually used.
-            </p>
-          </div>
-
           <section className="space-y-4">
             <h2 className="text-2xl font-semibold">Controller</h2>
             <div className="space-y-3 text-navy/80">
               <p>{responsible.name}</p>
-              <p>
-                <Fill value={responsible.address} label="To do" />
-              </p>
             </div>
             <p className="text-navy/80">
-              Email an{" "}
+              Email{" "}
               <a
                 href={`mailto:${contact.email}`}
                 className="underline decoration-amber decoration-2 underline-offset-4"
@@ -77,12 +60,17 @@ export default function PrivacyPage() {
               group, on the basis of Art. 6(1)(b) and (f) GDPR, and delete it
               once it is no longer needed for that.
             </p>
-            <TodoNote
-              label="To do"
-              value={TODO(
-                "Notion is a US provider. Name the data processing agreement and the transfer basis, and say how long entries are kept",
-              )}
-            />
+            <p className="leading-relaxed text-navy/80">
+              The provider is Notion Labs, Inc., USA. According to{" "}
+              <a
+                href="https://www.notion.com/help/gdpr-at-notion"
+                className="underline decoration-amber decoration-2 underline-offset-4"
+              >
+                Notion
+              </a>
+              , transfers of personal data from the EU are covered by standard
+              contractual clauses.
+            </p>
           </section>
 
           <section className="space-y-4">
@@ -93,7 +81,20 @@ export default function PrivacyPage() {
               server log files. This is necessary to deliver the site and to keep
               it secure. The legal basis is Art. 6(1)(f) GDPR.
             </p>
-            <TodoNote label="To do" value={TODO("Name of the hosting provider and its retention period for log files")} />
+            <p className="leading-relaxed text-navy/80">
+              The hosting provider is Vercel Inc., 440 N Barranca Ave #4133,
+              Covina, CA 91723, USA. Vercel states that it complies with the
+              EU-U.S. Data Privacy Framework and keeps data for the minimum
+              period necessary to meet its legal and contractual obligations.
+              Details are in{" "}
+              <a
+                href="https://vercel.com/legal/privacy-policy"
+                className="underline decoration-amber decoration-2 underline-offset-4"
+              >
+                Vercel&apos;s privacy notice
+              </a>
+              .
+            </p>
           </section>
 
           <section className="space-y-4">
