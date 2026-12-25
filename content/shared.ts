@@ -4,21 +4,7 @@
  * a corrected email address cannot go stale in one translation.
  *
  * Prose lives in content/copy/de.ts and content/copy/en.ts.
- *
- * `TODO(...)` marks content the club still has to supply. It renders as a loud
- * amber placeholder on the page AND fails `npm run build` via the `prebuild`
- * check, so nothing unfinished can reach a launch unnoticed. Use
- * `ALLOW_TODOS=1 npm run build` for previews while placeholders remain.
- *
- * Keep this module importable by plain Node: no image imports, no JSX. The build
- * gate loads it directly and chokes on anything else.
  */
-
-export const TODO = (what: string) => ({ __todo: what }) as const;
-export type Todo = ReturnType<typeof TODO>;
-export type Fillable = string | Todo;
-export const isTodo = (v: unknown): v is Todo =>
-  typeof v === "object" && v !== null && "__todo" in v;
 
 export const locales = ["en", "de"] as const;
 export type Locale = (typeof locales)[number];
@@ -87,15 +73,13 @@ export const contact = {
    * Linked, never embedded: an iframe would put Notion's cookies on this domain.
    */
   joinForm:
-    "https://pretty-racer-d37.notion.site/3cf68aefbeb280899b7de042461094b1?pvs=105" as Fillable,
+    "https://pretty-racer-d37.notion.site/3cf68aefbeb280899b7de042461094b1?pvs=105",
 };
 
 /**
  * Where the Join buttons in the header and the hero point. Not the form: they
  * scroll to the closing section, which says what joining involves before anyone
- * is handed a form. Only the button in that section opens the form itself, and
- * it falls back to a visible placeholder while `contact.joinForm` is a TODO, so
- * the site never ships a dead link.
+ * is handed a form. Only the button in that section opens the form itself.
  */
 export const joinCta = "#join";
 
@@ -123,15 +107,10 @@ export const joinCtaFrom = (locale: Locale, pathname: string) => {
  * Art. 4 Nr. 7 DSGVO. Until the e.V. exists there is no legal person to carry
  * this, so a real person does, personally.
  *
- * Kept here rather than in the pages so the build gate sees what is still
- * missing. An imprint without a postal address does not satisfy § 5 DDG.
+ * An imprint without a postal address does not satisfy § 5 DDG.
  */
 export const responsible = {
   name: "Duc Viet Phung",
-  address: TODO("Postal address of the responsible person, no P.O. box"),
-  legalForm: TODO(
-    "Legal form once the e.V. is registered, incl. register court and number",
-  ),
 };
 
 /** Founded and accredited by TUM in the same year. */
@@ -181,14 +160,12 @@ export const projectFacts: ProjectFacts[] = [
 /** Names key the portrait imports in content/images.ts. */
 export type PersonFacts = {
   name: string;
-  /** Set only while a surname is still missing, so the gate keeps blocking. */
-  surname?: Fillable;
   kind: "student" | "advisor";
   /**
    * Degree programme for students, position for advisors. Official programme
    * titles, so they stay in English in both locales.
    */
-  programme: Fillable;
+  programme: string;
   /**
    * Kept on file but not shown on the site. Their photo and copy stay in place,
    * so deleting this flag is all it takes to bring a profile back.
@@ -337,7 +314,7 @@ export type ChallengeSlug = (typeof wattTheHackChallengeSlugs)[number];
 export const wattTheHackChallenges: {
   slug: ChallengeSlug;
   company: string;
-  winner: Fillable;
+  winner: string;
   /** The winning team's members, once known. */
   members?: string[];
 }[] = [

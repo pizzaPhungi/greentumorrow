@@ -3,8 +3,6 @@ import type { ReactNode } from "react";
 import { cn } from "@/components/cn";
 import { CountUp } from "@/components/CountUp";
 import { Reveal } from "@/components/Reveal";
-import { TodoNote } from "@/components/Todo";
-import { isTodo, type Fillable as FillableValue } from "@/content/shared";
 
 export function Container({
   children,
@@ -247,30 +245,25 @@ export function Stat({
   note,
   delay,
   animate = true,
-  todoLabel,
 }: {
-  value: FillableValue;
+  value: string;
   unit?: string;
   label: string;
   note?: string;
   delay?: number;
   /** False for a year: counting up to it reads as nonsense. */
   animate?: boolean;
-  /** "To do" in the current language, shown while the value is a TODO. */
-  todoLabel: string;
 }) {
-  const numeric = !isTodo(value) ? Number(value) : NaN;
+  const numeric = Number(value);
   return (
     <Reveal as="div" delay={delay} className="border-t border-green/20 pt-5">
       <p className="font-semibold tracking-tight text-green tabular-nums">
-        {isTodo(value) ? (
-          <TodoNote value={value} label={todoLabel} />
-        ) : animate && Number.isFinite(numeric) ? (
+        {animate && Number.isFinite(numeric) ? (
           <CountUp value={numeric} className="text-4xl sm:text-5xl" />
         ) : (
           <span className="text-4xl sm:text-5xl">{value}</span>
         )}
-        {!isTodo(value) && unit ? (
+        {unit ? (
           <span className="ml-1 text-xl text-amber-deep sm:text-2xl">
             {unit}
           </span>

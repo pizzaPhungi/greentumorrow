@@ -417,8 +417,4 @@ export const en: Copy = {
   photo: {
     missing: "Photo missing",
   },
-
-  todo: {
-    label: "To do",
-  },
 };

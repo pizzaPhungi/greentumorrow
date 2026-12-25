@@ -12,21 +12,12 @@ No backend, no database, no cookies, no analytics.
 ```bash
 npm install
 npm run dev              # http://localhost:3000
-npm run check:content    # list unfinished content
-npm run build            # static export → ./out  (blocked while content is unfinished)
+npm run build            # static export → ./out
 npm run lint
 ```
 
 `npm run build` writes a fully static site to `out/`. Any static host serves it:
 Vercel, GitHub Pages, TUM webspace.
-
-**The build refuses to run while `TODO(...)` placeholders remain.** That is
-deliberate: it is what stops an unanswered "how quickly do you reply?" from
-ending up on the live site. To build a preview anyway:
-
-```bash
-ALLOW_TODOS=1 npm run build
-```
 
 ## Editing content
 
@@ -57,38 +48,17 @@ components.
 | Partners | `copy.partners`, logos in `content/images.ts` |
 | Alt text for photos | `copy.projects.entries[].photoAlt`, `copy.team.people[].photoAlt` |
 
+## Legal and content notes
 
-### The `TODO(...)` markers
-
-Content that is still missing is written as `TODO("what is needed")`. It does two
-things: it renders on the page as a loud dashed amber box, and it makes
-`npm run build` fail with a list of everything outstanding. Run
-`npm run check:content` any time to see that list. Replace the whole `TODO(...)`
-call with a plain string:
-
-```ts
-responseTime: TODO("How quickly you answer mail"),   // before
-responseTime: "Within three days",                   // after
-```
-
-## Before going live
-
-Run `npm run check:content`; it prints everything still outstanding. On top of
-that:
-
-1. **Imprint.** gREen Tumorrow has no legal form yet, so no legal person can be
-   the service provider under § 5 DDG. A natural person must be named with a
-   real postal address and carries personal liability, or the site runs under
-   TUM student-club infrastructure. See [`app/imprint/page.tsx`](app/imprint/page.tsx).
-2. **Privacy policy.** Fill in the controller and the hosting provider's log
-   retention. See [`app/privacy/page.tsx`](app/privacy/page.tsx).
-3. **Notion processing agreement and retention period** on the privacy page.
-   Joining runs through a Notion form (`contact.joinForm`), linked and never
-   embedded so no consent banner is needed. Notion is a US provider, so the
-   agreement and the retention period still have to be named.
-4. **Team portraits.** Eight of them, plus a `photoAlt` line for each. These no
-   longer block the build: the member cards show a dashed circle until the
-   photos arrive.
+1. **Imprint.** gREen Tumorrow has no legal form yet, so a natural person is
+   named and carries personal liability. § 5 DDG also requires a postal address,
+   which is still missing. See [`app/(de)/imprint/page.tsx`](app/(de)/imprint/page.tsx).
+2. **Privacy policy.** It names Vercel as host and Notion as form provider.
+   Changing either one means changing the text.
+3. **Join form.** Joining runs through a Notion form (`contact.joinForm`),
+   linked and never embedded, so no consent banner is needed.
+4. **Team portraits.** Eight of them, plus a `photoAlt` line for each. The
+   member cards show a dashed circle until the photos arrive.
 5. **Consent for the Perlacher Herz photo.** It shows roughly ten identifiable
    people; publishing needs their agreement (GDPR, § 22 KunstUrhG). Same for
    every portrait.
@@ -128,13 +98,12 @@ energy) in amber. Always render it via the `Wordmark` component.
 app/(en)/                  English routes: /, /projects, /about
 app/(de)/de/               German routes: /de and the same two tabs
 app/(de)/imprint, privacy  legal pages, German only, unprefixed
-components/                Logo, Header, Footer, UI primitives, TODO markers
+components/                Logo, Header, Footer, UI primitives
 components/pages/          page bodies, shared by both languages
 content/shared.ts          language-independent facts
 content/copy/              de.ts, en.ts and the Copy type they both satisfy
 content/images.ts          static photo imports, keyed by slug / name
 content/photos/            the photo files themselves
-scripts/check-content.mjs  the build gate for unfinished content
 ```
 
 Two route groups means two root layouts, which is the only way `<html lang>` can
@@ -145,11 +114,8 @@ route group, so they render with `lang="de"`, and both languages link to them.
 
 ### Adding a photo
 
-Photos are split across two files on purpose. `scripts/check-content.mjs` imports
-`content/shared.ts` and both copy modules with plain Node to run the build gate,
-and plain Node cannot import a `.jpg`; it fails with
-`ERR_UNKNOWN_FILE_EXTENSION`. So the alt text lives in the copy modules and the
-image import lives in `content/images.ts`.
+Photos are split across two files: the alt text lives in the copy modules, the
+image import in `content/images.ts`.
 
 1. Drop the file in `content/photos/`
 2. Import it in `content/images.ts` and key it by project slug or person name
@@ -158,8 +124,8 @@ image import lives in `content/images.ts`.
    a photo without alt text is an accessibility hole, alt text without a photo
    is nothing at all.
 
-Both halves are needed. Until then the page shows a visible "photo missing" box
-and the build stays blocked. The import is static rather than a string path so
+Both halves are needed. Until then the page shows a visible "photo missing" box.
+The import is static rather than a string path so
 `next/image` derives `width` and `height` from the file itself, which prevents
 layout shift and means nobody maintains pixel dimensions by hand.
 

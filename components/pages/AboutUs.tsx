@@ -3,7 +3,6 @@ import { Reveal } from "@/components/Reveal";
 import { ClosingCta } from "@/components/pages/ClosingCta";
 import { FixedBackground } from "@/components/FixedBackground";
 import { Photo } from "@/components/Photo";
-import { Fill } from "@/components/Todo";
 import { cn } from "@/components/cn";
 import { Card, Container, SectionHeading } from "@/components/ui";
 import { getCopy } from "@/content/copy";
@@ -78,12 +77,6 @@ function PersonGrid({
             )}
             <p className="mt-3 font-semibold text-green-dark">
               {person.name}
-              {person.surname ? (
-                <>
-                  {" "}
-                  <Fill value={person.surname} label={copy.todo.label} />
-                </>
-              ) : null}
             </p>
             {copy.team.people[person.name]?.role ? (
               <p className="text-sm font-semibold text-green">
@@ -91,12 +84,7 @@ function PersonGrid({
               </p>
             ) : null}
             <p className="text-sm leading-snug text-navy/70">
-              <Fill
-                value={
-                  copy.team.people[person.name]?.programme ?? person.programme
-                }
-                label={copy.todo.label}
-              />
+              {copy.team.people[person.name]?.programme ?? person.programme}
             </p>
           </Card>
         );

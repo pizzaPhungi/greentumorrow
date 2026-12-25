@@ -57,7 +57,7 @@ export function pageMetadata(locale: Locale, section?: Section): Metadata {
 
 /**
  * The German-only legal pages: their own canonical, no language alternates,
- * and kept out of search results while they are placeholders.
+ * and kept out of search results.
  */
 export function legalMetadata(
   page: (typeof legalPages)[number],

@@ -22,9 +22,6 @@ beyond the mobile nav toggle.
   user-visible string in a component. Facts go in
   `content/shared.ts`, prose goes in `content/copy/de.ts` and
   `content/copy/en.ts`, both typed `Copy` so a missing translation fails `tsc`.
-- **Content modules must stay importable by plain Node**: relative imports with
-  explicit `.ts` extensions, no image imports. The build gate loads them
-  directly, and breaking that silently disables it.
 - **Two root layouts, one per language, via route groups.** That is the only way
   `<html lang>` can differ. Legal pages are German only.
 - **Every page exists twice**, once per locale, as a thin route file delegating
@@ -32,8 +29,8 @@ beyond the mobile nav toggle.
   `locale` literal in the `(en)` tree, so check the built HTML after adding one.
 - **`next.config` sets `trailingSlash`**, so `usePathname()` returns
   `/projects/`. Strip it before comparing against a route.
-- **Unknown facts are `TODO("...")`, never invented.** They render as a visible
-  amber placeholder. Do not replace one with a plausible-sounding guess.
+- **Never invent unknown facts, and never add TODO markers or placeholder text.**
+  Leave the line out and ask Duc.
 - **Base CSS must stay inside `@layer base`** in `app/globals.css`. Unlayered
   rules outrank Tailwind's utility layer, which silently breaks colour
   utilities on headings.
@@ -51,16 +48,15 @@ beyond the mobile nav toggle.
 - Audience is any student interested in renewable energy. Copy is
   British-leaning English, concrete and unhyped. No "empowering the future of
   sustainability".
-- Legal pages (`imprint`, `privacy`) are placeholders pending the e.V.
-  registration. Do not present them as final.
+- The club is not a registered e.V. yet, so the imprint names a natural person.
+  Its postal address is still missing; do not invent one.
 <!-- END:project-rules -->
 
 <!-- BEGIN:design-rules -->
 - **No stock photography, ever.** A missing photo renders as a visible
   placeholder via `components/Photo`. That is the intended state, not a bug.
 - **Photo imports belong in `content/images.ts`, never in `content/shared.ts` or `content/copy/`.**
-  The build gate imports the content module with plain Node, which cannot load
-  a `.jpg`. Putting an image import there silently breaks the gate.
+  That keeps text and assets apart.
 - **Radius scale is short on purpose**: `rounded` for pills, `rounded-lg` for
   cards and secondary buttons, `rounded-xl` for a lead card, `rounded-full` only
   for primary CTAs. Do not add a fifth.

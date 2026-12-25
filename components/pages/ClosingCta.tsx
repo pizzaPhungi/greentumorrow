@@ -1,7 +1,6 @@
-import { Fill } from "@/components/Todo";
 import { Button, Container } from "@/components/ui";
 import { getCopy } from "@/content/copy";
-import { contact, isTodo, type Locale } from "@/content/shared";
+import { contact, type Locale } from "@/content/shared";
 
 /**
  * One colour per audience, carried by the arrow, the panel's own tint and its
@@ -37,8 +36,7 @@ function ChevronIcon({ className }: { className?: string }) {
 
 /**
  * The only call to action on the site, so it closes every page rather than
- * living on the home page alone. A missing form link has to be impossible to
- * overlook, which is why the placeholder renders where the button would be.
+ * living on the home page alone.
  *
  * `id="join"` is what every Join button in the header and the hero scrolls to.
  * They deliberately do not link to the form directly: people should read what
@@ -74,17 +72,13 @@ export function ClosingCta({ locale }: { locale: Locale }) {
                 {copy.closing.panels[i].lead}
               </p>
               {i === 0 ? (
-                isTodo(contact.joinForm) ? (
-                  <Fill value={contact.joinForm} label={copy.todo.label} />
-                ) : (
-                  <Button
-                    href={contact.joinForm}
-                    variant="quiet"
-                    className="!p-0 !text-blue"
-                  >
-                    {copy.closing.cta}
-                  </Button>
-                )
+                <Button
+                  href={contact.joinForm}
+                  variant="quiet"
+                  className="!p-0 !text-blue"
+                >
+                  {copy.closing.cta}
+                </Button>
               ) : (
                 <p className="text-sm">
                   <span

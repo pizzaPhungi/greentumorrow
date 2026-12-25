@@ -131,7 +131,7 @@ export function Home({ locale }: { locale: Locale }) {
         />
         <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {copy.stats.items.map((s, i) => (
-            <Stat key={s.label} {...s} delay={i * 100} todoLabel={copy.todo.label} />
+            <Stat key={s.label} {...s} delay={i * 100} />
           ))}
         </div>
       </Section>

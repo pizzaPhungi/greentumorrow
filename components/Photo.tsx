@@ -1,6 +1,5 @@
 import Image, { type StaticImageData } from "next/image";
 import { cn } from "@/components/cn";
-import { isTodo, type Fillable } from "@/content/shared";
 
 /**
  * Renders a photo, or a loud placeholder in its exact shape while the club has
@@ -20,7 +19,7 @@ export function Photo({
   eager = false,
 }: {
   src: StaticImageData | undefined;
-  alt: Fillable | undefined;
+  alt: string | undefined;
   className?: string;
   sizes?: string;
   compact?: boolean;
@@ -37,7 +36,7 @@ export function Photo({
       return (
         <span
           aria-hidden="true"
-          title={typeof alt === "string" ? alt : undefined}
+          title={alt}
           className={cn(
             "flex shrink-0 items-center justify-center border border-dashed border-amber-deep/60 bg-amber/10 text-lg font-light text-amber-deep",
             className,
@@ -59,7 +58,7 @@ export function Photo({
             {missingLabel}
           </span>
           <span className="mt-1 block text-navy/70">
-            {isTodo(alt) ? alt.__todo : (alt ?? missingLabel)}
+            {alt ?? missingLabel}
           </span>
         </span>
       </div>
@@ -69,7 +68,7 @@ export function Photo({
   return (
     <Image
       src={src}
-      alt={typeof alt === "string" ? alt : ""}
+      alt={alt ?? ""}
       sizes={sizes}
       className={className}
       loading={eager ? "eager" : undefined}
