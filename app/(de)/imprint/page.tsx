@@ -26,7 +26,14 @@ export default function ImprintPage() {
           <section className="space-y-4">
             <h2 className="text-2xl font-semibold">Service provider</h2>
             <div className="space-y-3 text-navy/80">
-              <p>{site.name}</p>
+              <p>
+                {site.name}
+                {contact.address.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
+              </p>
               <p>
                 We are a student initiative at TUM and not yet a registered
                 association.

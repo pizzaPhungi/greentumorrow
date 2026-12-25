@@ -27,7 +27,14 @@ export default function PrivacyPage() {
           <section className="space-y-4">
             <h2 className="text-2xl font-semibold">Controller</h2>
             <div className="space-y-3 text-navy/80">
-              <p>{site.name}</p>
+              <p>
+                {site.name}
+                {contact.address.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
+              </p>
             </div>
             <p className="text-navy/80">
               Email{" "}

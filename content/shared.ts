@@ -60,6 +60,15 @@ export const site = {
 
 export const contact = {
   email: "info@greentumorrow.de",
+  /**
+   * TUM-accredited groups receive mail through the Student Representation (SV),
+   * which emails the club when something arrives. Pick it up promptly.
+   */
+  address: [
+    "c/o Studentische Vertretung der TU München",
+    "Arcisstraße 21",
+    "80333 München",
+  ],
   instagram: "https://instagram.com/greentumorrow",
   instagramHandle: "@greentumorrow",
   linkedin: "https://www.linkedin.com/company/green-tumorrow",
