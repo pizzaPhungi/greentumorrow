@@ -1,9 +1,9 @@
 /**
  * Fails the build while `TODO(...)` placeholders remain in the content module.
  *
- * Runs automatically as the `prebuild` npm lifecycle script. Set ALLOW_TODOS=1
- * to build anyway, needed for previews and staging while the club is still
- * filling content in.
+ * Runs automatically as the `prebuild` npm lifecycle script. Vercel preview
+ * deployments skip it (Vercel sets VERCEL_ENV=preview). Anywhere else, set
+ * ALLOW_TODOS=1 to build while the club is still filling content in.
  */
 /**
  * Facts and both language dictionaries. All three must stay importable by plain
@@ -18,6 +18,11 @@ const MODULES = [
 
 if (process.env.ALLOW_TODOS === "1") {
   console.log("check:content: skipped (ALLOW_TODOS=1)");
+  process.exit(0);
+}
+
+if (process.env.VERCEL_ENV === "preview") {
+  console.log("check:content: skipped (Vercel preview)");
   process.exit(0);
 }
 
