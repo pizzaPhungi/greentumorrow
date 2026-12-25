@@ -49,8 +49,8 @@ beyond the mobile nav toggle.
   British-leaning English, concrete and unhyped. No "empowering the future of
   sustainability".
 - **Legal pages name the initiative, never a private person** or a private
-  address. That includes the domain owner. The club is not a registered e.V. yet
-  and the imprint has no postal address; do not invent one.
+  address. That includes the domain owner. The postal address is the one of the
+  TUM Student Representation (`contact.address`).
 <!-- END:project-rules -->
 
 <!-- BEGIN:design-rules -->

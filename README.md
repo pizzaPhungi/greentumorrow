@@ -51,8 +51,9 @@ components.
 ## Legal and content notes
 
 1. **Imprint.** It names the initiative, not a private person. gREen Tumorrow has
-   no legal form yet, and a postal address is still missing (§ 18 MStV asks for
-   one). See [`app/(de)/imprint/page.tsx`](app/(de)/imprint/page.tsx).
+   no legal form yet. The postal address is the one of the TUM Student
+   Representation, which accepts mail for accredited groups; pick it up
+   promptly. See [`app/(de)/imprint/page.tsx`](app/(de)/imprint/page.tsx).
 2. **Privacy policy.** It names Vercel as host and Notion as form provider.
    Changing either one means changing the text.
 3. **Join form.** Joining runs through a Notion form (`contact.joinForm`),
