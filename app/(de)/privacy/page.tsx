@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { legalMetadata } from "@/components/metadata";
 import { Container, PageHeader } from "@/components/ui";
-import { contact, responsible } from "@/content/shared";
+import { contact, site } from "@/content/shared";
 
 export const metadata: Metadata = legalMetadata(
   "privacy",
@@ -27,7 +27,7 @@ export default function PrivacyPage() {
           <section className="space-y-4">
             <h2 className="text-2xl font-semibold">Controller</h2>
             <div className="space-y-3 text-navy/80">
-              <p>{responsible.name}</p>
+              <p>{site.name}</p>
             </div>
             <p className="text-navy/80">
               Email{" "}

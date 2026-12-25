@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { legalMetadata } from "@/components/metadata";
 import { Container, PageHeader } from "@/components/ui";
-import { contact, responsible, site } from "@/content/shared";
+import { contact, site } from "@/content/shared";
 
 export const metadata: Metadata = legalMetadata(
   "imprint",
@@ -10,9 +10,8 @@ export const metadata: Metadata = legalMetadata(
 );
 
 /**
- * gREen Tumorrow has no legal form yet, so no legal person can be the service
- * provider under § 5 DDG. Until the e.V. is registered, a natural person is
- * named here and carries personal liability for the site's content.
+ * The provider named here is the initiative, not a private person. It has no
+ * legal form yet and is not a registered association.
  */
 export default function ImprintPage() {
   return (
@@ -20,16 +19,16 @@ export default function ImprintPage() {
       <PageHeader
         eyebrow="Legal"
         title="Imprint"
-        lead="Information according to § 5 DDG (Digitale-Dienste-Gesetz)."
+        lead="Who runs this website and how to reach us."
       />
       <Container>
         <div className="max-w-2xl space-y-12 py-16 sm:py-24">
           <section className="space-y-4">
             <h2 className="text-2xl font-semibold">Service provider</h2>
             <div className="space-y-3 text-navy/80">
-              <p>{responsible.name}</p>
+              <p>{site.name}</p>
               <p>
-                {site.name} is a student initiative and not yet a registered
+                We are a student initiative at TUM and not yet a registered
                 association.
               </p>
             </div>
@@ -46,15 +45,6 @@ export default function ImprintPage() {
                 {contact.email}
               </a>
             </p>
-          </section>
-
-          <section className="space-y-4">
-            <h2 className="text-2xl font-semibold">
-              Responsible for content
-            </h2>
-            <div className="space-y-3 text-navy/80">
-              <p>{responsible.name}</p>
-            </div>
           </section>
 
           <section className="space-y-4">

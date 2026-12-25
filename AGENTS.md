@@ -48,8 +48,9 @@ beyond the mobile nav toggle.
 - Audience is any student interested in renewable energy. Copy is
   British-leaning English, concrete and unhyped. No "empowering the future of
   sustainability".
-- The club is not a registered e.V. yet, so the imprint names a natural person.
-  Its postal address is still missing; do not invent one.
+- **Legal pages name the initiative, never a private person** or a private
+  address. That includes the domain owner. The club is not a registered e.V. yet
+  and the imprint has no postal address; do not invent one.
 <!-- END:project-rules -->
 
 <!-- BEGIN:design-rules -->
