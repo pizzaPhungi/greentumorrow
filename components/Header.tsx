@@ -15,7 +15,7 @@ export function Header({ locale }: { locale: Locale }) {
   return (
     <header className="sticky top-0 z-50 border-b border-green/10 bg-cream/75 backdrop-blur-md">
       <Container>
-        <div className="flex h-18 items-center justify-between gap-4 py-3">
+        <div className="flex h-18 items-center gap-4 py-3">
           <Link
             href={localeHome[locale]}
             className="flex items-center gap-3"
@@ -25,7 +25,7 @@ export function Header({ locale }: { locale: Locale }) {
             <Wordmark className="hidden text-lg lg:inline" />
           </Link>
 
-          <div className="flex items-center gap-4 sm:gap-6">
+          <div className="flex flex-1 items-center justify-end gap-4 sm:gap-6">
             <SiteNav
               locale={locale}
               homeLabel={copy.nav.homeTab}
