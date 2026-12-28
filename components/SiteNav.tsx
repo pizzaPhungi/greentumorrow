@@ -112,7 +112,12 @@ export function SiteNav({
 
   return (
     <>
-      <nav className="hidden items-center gap-7 md:flex" aria-label={mainNavLabel}>
+      {/* mr-auto keeps the tabs beside the logo, so the free space sits between
+          them and Join. While Join is hidden, that space only looks wider. */}
+      <nav
+        className="mr-auto hidden items-center gap-7 md:ml-2 md:flex lg:ml-6"
+        aria-label={mainNavLabel}
+      >
         {tabs.map((t) => (
           <Link
             key={t.href}
@@ -128,6 +133,23 @@ export function SiteNav({
           </Link>
         ))}
       </nav>
+
+      <a
+        href={joinCtaFrom(locale, pathname)}
+        onClick={() => setOpen(false)}
+        // Hidden, not removed, so that it can fade in and out.
+        aria-hidden={hideJoin || undefined}
+        tabIndex={hideJoin ? -1 : undefined}
+        className={cn(
+          // visibility is in the transition list on purpose: it then flips at
+          // the end of a fade-out and at the start of a fade-in, so both
+          // directions animate the same way instead of vanishing instantly.
+          "rounded-full bg-green px-5 py-3 text-sm font-semibold text-cream shadow-md shadow-green/25 transition-[opacity,visibility,background-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:bg-green-dark hover:shadow-lg hover:shadow-green/30 sm:px-6",
+          hideJoin && "pointer-events-none invisible opacity-0",
+        )}
+      >
+        {joinLabel}
+      </a>
 
       <p className="flex items-center gap-1.5 text-sm font-semibold">
         {locales.map((code, i) => (
@@ -153,23 +175,6 @@ export function SiteNav({
           </span>
         ))}
       </p>
-
-      <a
-        href={joinCtaFrom(locale, pathname)}
-        onClick={() => setOpen(false)}
-        // Hidden, not removed: keeping its space stops the tabs from shifting.
-        aria-hidden={hideJoin || undefined}
-        tabIndex={hideJoin ? -1 : undefined}
-        className={cn(
-          // visibility is in the transition list on purpose: it then flips at
-          // the end of a fade-out and at the start of a fade-in, so both
-          // directions animate the same way instead of vanishing instantly.
-          "rounded-full bg-green px-5 py-3 text-sm font-semibold text-cream shadow-md shadow-green/25 transition-[opacity,visibility,background-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:bg-green-dark hover:shadow-lg hover:shadow-green/30 sm:px-6",
-          hideJoin && "pointer-events-none invisible opacity-0",
-        )}
-      >
-        {joinLabel}
-      </a>
 
       <button
         ref={toggleRef}
